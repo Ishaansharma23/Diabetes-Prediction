@@ -8,13 +8,13 @@ def make_donut(input_response, input_text, input_color=None,
         input_color = 'blue' if input_response < 50 else 'red'
 
     if input_color == 'blue':
-        chart_color = ['#29b5e8', '#155F7A']
+        chart_color = ['#2DA8D8', '#106C89'] 
     elif input_color == 'green':
-        chart_color = ['#27AE60', '#12783D']
+        chart_color = ['#2ECC71', '#1E8449'] 
     elif input_color == 'orange':
-        chart_color = ['#F39C12', '#875A12']
+        chart_color = ['#F5B041', '#A04000'] 
     elif input_color == 'red':
-        chart_color = ['#E74C3C', '#781F16']
+        chart_color = ['#E74C3C', '#922B21']  
 
     source = pd.DataFrame({
         "Topic": ['', input_text],
@@ -40,6 +40,7 @@ def make_donut(input_response, input_text, input_color=None,
                           fontSize=fontSize, 
                           fontWeight=100,
                           fontStyle="italic").encode(text=alt.value(f'{input_response} %'))
+
     plot_bg = alt.Chart(source_bg).mark_arc(innerRadius=innerRadius, 
                                             cornerRadius=cornerRadius).encode(
         theta="% value",
